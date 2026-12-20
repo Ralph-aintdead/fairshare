@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>fairshare — Offline-First Expense Splitting &amp; AI Ledger</title>
+  <meta
+    name="description"
+    content="Split bills. Track debts. Zero cloud accounts. FairShare is an AMOLED offline-first Android expense splitter with live analytics, customizable accent themes, and optional Gemini 3.5 Flash-Lite AI."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="site-root">
+    <div class="ambient-bg-grid" aria-hidden="true"></div>
+    <div class="ambient-orb orb-primary" aria-hidden="true"></div>
+    <div class="ambient-orb orb-secondary" aria-hidden="true"></div>
+
+    <!-- Sticky Pill Navbar (Marcoslop Signature) -->
+    <header class="top-nav-wrap">
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#top" class="brand-link">
+          <span class="brand-dot-glow" aria-hidden="true"></span>
+          <span class="brand-wordmark">fairshare</span>
+          <span class="brand-version">v1.0</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#analytics">Analytics</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#byok">Free AI Key</a>
+        </div>
+
+        <div class="nav-actions">
+          <div class="swatch-bar" role="group" aria-label="Accent color">
+            <button class="swatch active" data-accent-pick="cyan" style="--sw:#00E5FF" title="Cyan" aria-label="Cyan accent"></button>
+            <button class="swatch" data-accent-pick="emerald" style="--sw:#22C55E" title="Emerald" aria-label="Emerald accent"></button>
+            <button class="swatch" data-accent-pick="orange" style="--sw:#FF6B00" title="Orange" aria-label="Orange accent"></button>
+            <button class="swatch" data-accent-pick="violet" style="--sw:#A855F7" title="Violet" aria-label="Violet accent"></button>
+            <button class="swatch" data-accent-pick="blue" style="--sw:#3B82F6" title="Blue" aria-label="Blue accent"></button>
+            <button class="swatch" data-accent-pick="rose" style="--sw:#F43F5E" title="Rose" aria-label="Rose accent"></button>
+          </div>
+
+          <button id="themeToggle" class="nav-theme-btn" type="button" aria-label="Toggle AMOLED Dark or Light mode">
+            <span id="themeIcon" aria-hidden="true">☾</span>
+            <span id="themeLabel">AMOLED</span>
+          </button>
+
+          <button id="navSupportBtn" class="nav-support-btn" type="button">
+            <span>Support on Maya</span>
+          </button>
+
+          <a class="nav-apk-btn" href="./fairshare.apk" download>
+            Download APK
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="section-container hero-section">
+        <div class="hero-copy">
+          <div class="hero-badge-row">
+            <span class="status-beacon"></span>
+            <span>OFFLINE-FIRST · ANDROID 8.0+ · GEMINI 3.5 FLASH-LITE (BYOK)</span>
+          </div>
+
+          <h1 class="hero-headline">
+            Split bills. Track debts.<br />
+            <span class="gradient-accent-text">Zero cloud accounts.</span>
+          </h1>
+
+          <p class="hero-lead">
+            <strong>fairshare</strong> gives you an instant overview of who owes who across every group — with live spending analytics, customizable AMOLED themes, and an optional Gemini AI assistant. Everything stays privately on your phone.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-hero-primary" href="./fairshare.apk" download>
+              <span>Download APK</span>
+              <small>Android · Direct APK Download</small>
+            </a>
+            <a class="btn-hero-secondary" href="#how-it-works">How It Works</a>
+          </div>
+
+          <div class="hero-telemetry">
+            <div class="telemetry-item">
+              <strong>100%</strong>
+              <span>Offline Local DB</span>
+            </div>
+            <div class="telemetry-divider"></div>
+            <div class="telemetry-item">
+              <strong>5</strong>
+              <span>Currencies (₱ $ £ € ¥)</span>
+            </div>
+            <div class="telemetry-divider"></div>
+            <div class="telemetry-item">
+              <strong>6</strong>
+              <span>Live Accent Themes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 4-Screen Phone Mockup -->
+        <div class="hero-mockup-col">
+          <div class="screen-tabs" role="tablist" aria-label="App screen preview">
+            <button class="screen-tab active" role="tab" aria-selected="true" data-screen="home">Home</button>
+            <button class="screen-tab" role="tab" aria-selected="false" data-screen="analytics">Stats</button>
+            <button class="screen-tab" role="tab" aria-selected="false" data-screen="ai">AI Chat</button>
+            <button class="screen-tab" role="tab" aria-selected="false" data-screen="settings">Settings</button>
+          </div>
+
+          <div class="phone-shell" id="phoneShell">
+            <div class="phone-pill-notch"></div>
+            <div class="phone-viewport">
+              <!-- SCREEN 1: HOME DASHBOARD -->
+              <div class="screen-pane active" data-pane="home">
+                <div class="app-bar">
+                  <span class="app-title"><i class="mini-dot"></i>fairshare</span>
+                  <span class="app-pill-mini">AMOLED</span>
+                </div>
+
+                <div class="app-card">
+                  <span class="app-kicker">OVERALL NET BALANCE</span>
+                  <div class="app-big-num pos">+₱2,880.00</div>
+                  <div class="app-sub">Across 2 groups</div>
+                  <div class="app-two-col">
+                    <div class="metric-box green-border">
+                      <small>OWED TO YOU</small>
+                      <strong class="pos">+₱3,000.00</strong>
+                    </div>
+                    <div class="metric-box red-border">
+                      <small>YOUR DEBT</small>
+                      <strong class="neg">-₱120.00</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-section-row">
+                  <strong>Your Groups</strong>
+                  <span class="mini-cta">+ New Group</span>
+                </div>
+
+                <div class="app-group-item active">
+                  <div>
+                    <strong>Weekend Trip</strong>
+                    <small>3 members</small>
+                  </div>
+                  <span class="debt-pill pos">+₱3,000.00 owed</span>
+                </div>
+
+                <div class="app-group-item">
+                  <div>
+                    <strong>Family Dinner</strong>
+                    <small>4 members</small>
+                  </div>
+                  <span class="debt-pill neg">-₱120.00 you owe</span>
+                </div>
+
+                <div class="app-card compact">
+                  <div class="app-section-row tight">
+                    <span class="app-kicker">SPENDING TREND</span>
+                    <span class="trend-badge">↗ +24%</span>
+                  </div>
+                  <svg class="spark-svg" viewBox="0 0 220 44" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="heroSparkGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32" />
+                        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,36 C36,30 58,14 96,22 C132,30 162,8 192,13 C206,15 214,6 220,5 L220,44 L0,44 Z" fill="url(#heroSparkGrad)" />
+                    <path d="M0,36 C36,30 58,14 96,22 C132,30 162,8 192,13 C206,15 214,6 220,5" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
+                    <circle cx="218" cy="5" r="3.5" fill="var(--accent)" />
+                  </svg>
+                </div>
+
+                <div class="app-dock">
+                  <span class="on">Home</span>
+                  <span>Stats</span>
+                  <span>AI</span>
+                  <span>Settings</span>
+                </div>
+              </div>
+
+              <!-- SCREEN 2: ANALYTICS -->
+              <div class="screen-pane" data-pane="analytics">
+                <div class="app-bar">
+                  <span class="app-title"><i class="mini-dot"></i>analytics</span>
+                  <span class="app-pill-mini">This Month</span>
+                </div>
+
+                <div class="app-card center">
+                  <span class="app-kicker left">SPENDING BY CATEGORY</span>
+                  <div class="donut-wrap">
+                    <svg viewBox="0 0 120 120" class="donut-svg">
+                      <circle cx="60" cy="60" r="44" fill="none" stroke="var(--surface-2)" stroke-width="14" />
+                      <circle cx="60" cy="60" r="44" fill="none" stroke="#06B6D4" stroke-width="14" stroke-dasharray="105 276" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 60 60)" />
+                      <circle cx="60" cy="60" r="44" fill="none" stroke="#A855F7" stroke-width="14" stroke-dasharray="62 276" stroke-dashoffset="-112" stroke-linecap="round" transform="rotate(-90 60 60)" />
+                      <circle cx="60" cy="60" r="44" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="48 276" stroke-dashoffset="-180" stroke-linecap="round" transform="rotate(-90 60 60)" />
+                      <circle cx="60" cy="60" r="44" fill="none" stroke="#22C55E" stroke-width="14" stroke-dasharray="36 276" stroke-dashoffset="-234" stroke-linecap="round" transform="rotate(-90 60 60)" />
+                    </svg>
+                    <div class="donut-center">
+                      <small>TOTAL</small>
+                      <strong>₱10,260</strong>
+                    </div>
+                  </div>
+                  <div class="cat-mini-list">
+                    <div><i style="background:#06B6D4"></i><span>Food</span><b>38%</b></div>
+                    <div><i style="background:#A855F7"></i><span>Transport</span><b>24%</b></div>
+                    <div><i style="background:#F59E0B"></i><span>Fun</span><b>20%</b></div>
+                    <div><i style="background:#22C55E"></i><span>Groceries</span><b>18%</b></div>
+                  </div>
+                </div>
+
+                <div class="app-card compact">
+                  <span class="app-kicker">WEEKLY SPENDING (MON – SUN)</span>
+                  <div class="bars-mini">
+                    <div><span style="height:28%"></span><small>M</small></div>
+                    <div><span style="height:42%"></span><small>T</small></div>
+                    <div><span style="height:35%"></span><small>W</small></div>
+                    <div><span style="height:56%"></span><small>T</small></div>
+                    <div><span style="height:74%"></span><small>F</small></div>
+                    <div><span class="peak" style="height:98%"></span><small>S</small></div>
+                    <div><span style="height:48%"></span><small>S</small></div>
+                  </div>
+                </div>
+
+                <div class="app-dock">
+                  <span>Home</span>
+                  <span class="on">Stats</span>
+                  <span>AI</span>
+                  <span>Settings</span>
+                </div>
+              </div>
+
+              <!-- SCREEN 3: FAIRSHARE AI -->
+              <div class="screen-pane" data-pane="ai">
+                <div class="app-bar">
+                  <span class="app-title"><i class="mini-dot"></i>fairshare ai</span>
+                  <span class="status-mini">● Gemini Ready</span>
+                </div>
+
+                <div class="chat-bubble user">
+                  I paid ₱2,400 for seafood dinner split with Maria and Juan.
+                </div>
+
+                <div class="chat-bubble ai">
+                  <small>FairShare AI</small>
+                  Got it! I prepared this split for Weekend Trip — tap Confirm to save.
+                </div>
+
+                <div class="confirm-card">
+                  <div class="confirm-head">
+                    <span>ADD EXPENSE</span>
+                    <em class="pending-pill">Pending</em>
+                  </div>
+                  <div class="confirm-rows">
+                    <div><span>Group</span><b>Weekend Trip</b></div>
+                    <div><span>Amount</span><b>₱2,400.00</b></div>
+                    <div><span>Split</span><b>3 people</b></div>
+                  </div>
+                  <div class="confirm-btns">
+                    <span class="c-ok">✓ Confirm</span>
+                    <span class="c-no">✕ Cancel</span>
+                  </div>
+                </div>
+
+                <div class="typing-bubble" aria-label="AI typing indicator">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="app-dock">
+                  <span>Home</span>
+                  <span>Stats</span>
+                  <span class="on">AI</span>
+                  <span>Settings</span>
+                </div>
+              </div>
+
+              <!-- SCREEN 4: SETTINGS -->
+              <div class="screen-pane" data-pane="settings">
+                <div class="app-bar">
+                  <span class="app-title"><i class="mini-dot"></i>settings</span>
+                  <span class="app-pill-mini">Local</span>
+                </div>
+
+                <div class="app-card compact">
+                  <span class="app-kicker">THEME MODE</span>
+                  <div class="seg-mini">
+                    <span class="on">Dark</span>
+                    <span>Light</span>
+                    <span>System</span>
+                  </div>
+                  <span class="app-kicker" style="margin-top:10px">ACCENT COLOR</span>
+                  <div class="mock-swatches">
+                    <i style="background:#00E5FF"></i>
+                    <i style="background:#22C55E"></i>
+                    <i style="background:#FF6B00"></i>
+                    <i style="background:#A855F7"></i>
+                    <i style="background:#3B82F6"></i>
+                    <i style="background:#F43F5E"></i>
+                  </div>
+                </div>
+
+                <div class="app-card compact">
+                  <span class="app-kicker">AI CONNECTION</span>
+                  <div class="conn-pill">● Connected · Gemini 3.5 Flash-Lite</div>
+                  <div class="app-sub" style="margin-top:6px">Encrypted privately on this phone</div>
+                </div>
+
+                <div class="app-card compact">
+                  <span class="app-kicker">AI PERSONALITY</span>
+                  <div class="app-section-row tight">
+                    <strong style="font-size:0.78rem">Change your AI vibe</strong>
+                    <span class="status-mini">Standard</span>
+                  </div>
+                </div>
+
+                <div class="app-dock">
+                  <span>Home</span>
+                  <span>Stats</span>
+                  <span>AI</span>
+                  <span class="on">Settings</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mockup-hint">
+            Interactive live preview · Drop real PNGs into <code>assets/screenshots/</code> anytime
+          </p>
+        </div>
+      </section>
+
+      <!-- Core Feature Showcase (Bento Grid) -->
+      <section id="features" class="section-container page-section">
+        <div class="section-header">
+          <span class="section-kicker">CORE ARCHITECTURE</span>
+          <h2>Built like a flagship fintech app. Zero clutter.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon">⚖️</div>
+            <h3>Overall Debt &amp; Group List</h3>
+            <p>
+              See your combined <strong>Overall Net Balance</strong> across every group at a glance, with high-contrast <strong>Owed to You</strong> and <strong>Your Debt</strong> cards, live spending sparklines, and one-tap settling.
+            </p>
+          </article>
+
+          <article id="analytics" class="bento-card">
+            <div class="bento-icon">📊</div>
+            <h3>Built-in Expense Analytics</h3>
+            <p>
+              Switch between <strong>This Month</strong> and <strong>Last Month</strong> to inspect a Spending by Category donut chart, Mon–Sun weekly bar chart, and automatic top-category <strong>AI Insight</strong> cards.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">✨</div>
+            <h3>Optional FairShare AI (BYOK)</h3>
+            <p>
+              Powered by <strong>Gemini 3.5 Flash-Lite</strong> with Suggested Questions, animated typing feedback, safe <strong>Confirm / Cancel</strong> action cards, and switchable <strong>AI Personality</strong> (Everyday English or Roadman Mode).
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">🔒</div>
+            <h3>100% Offline &amp; Private</h3>
+            <p>
+              Supports <strong>PHP ₱, USD $, GBP £, EUR €, JPY ¥</strong>, local Room SQLite storage with exact cent-level math, PBKDF2 local profiles or passwordless mode, and encrypted on-device API keys.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3-Step How It Works -->
+      <section id="how-it-works" class="section-container page-section">
+        <div class="section-header">
+          <span class="section-kicker">SIMPLE BY DESIGN</span>
+          <h2>Split any outing in 3 easy steps</h2>
+        </div>
+
+        <div class="install-steps-grid">
+          <div class="install-step">
+            <span class="step-num">STEP 01</span>
+            <strong>Create a group</strong>
+            <p>Make a group for any dinner, household, or weekend trip and add the people sharing costs.</p>
+          </div>
+          <div class="install-step">
+            <span class="step-num">STEP 02</span>
+            <strong>Log who paid</strong>
+            <p>Enter the bill and amount — FairShare pre-selects all group members and splits it equally.</p>
+          </div>
+          <div class="install-step">
+            <span class="step-num">STEP 03</span>
+            <strong>See who owes who</strong>
+            <p>Open <strong>Who Owes Who</strong> anytime and tap <strong>Settle</strong> to record repayments in one tap.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-Step Unlock Free AI (BYOK) + Download Dock -->
+      <section id="byok" class="section-container download-section">
+        <div class="download-dock-card">
+          <div class="dock-left">
+            <div class="dock-icon-row">
+              <div class="dock-app-icon" aria-hidden="true">
+                <svg viewBox="0 0 108 108" width="44" height="44">
+                  <path d="M36 30 H74 Q77 30 77 33 V37 Q77 40 74 40 H47 V50 H66 Q69 50 69 53 V57 Q69 60 66 60 H47 V76 Q47 79 44 79 H39 Q36 79 36 76 Z" fill="var(--accent)" />
+                  <path d="M72 64 L74.2 69.2 L79.5 71.5 L74.2 73.8 L72 79 L69.8 73.8 L64.5 71.5 L69.8 69.2 Z" fill="var(--accent-fg)" />
+                </svg>
+              </div>
+              <div>
+                <span class="section-kicker" style="margin:0">OPTIONAL AI · BYOK</span>
+                <h2>Unlock Free Gemini AI in 2 Steps</h2>
+              </div>
+            </div>
+
+            <p class="dock-lead">
+              Manual expense tracking works <strong>100% offline</strong> with zero setup. Want to log bills by chatting in plain English? Grab your own free key:
+            </p>
+
+            <div class="byok-steps">
+              <div class="install-step">
+                <span class="step-num">01 · GET FREE KEY</span>
+                <strong>Google AI Studio</strong>
+                <p>Visit <a class="inline-accent-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and generate a free Gemini API key.</p>
+              </div>
+              <div class="install-step">
+                <span class="step-num">02 · PASTE IN SETTINGS</span>
+                <strong>Encrypted on your phone</strong>
+                <p>Open <strong>Settings → AI Connection</strong>, paste your key, and tap <strong>Save Key</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="download-dock-action">
+            <a class="btn-dock-download" href="./fairshare.apk" download>
+              <div>
+                <strong>Download FairShare APK</strong>
+                <small>Android 8.0+ · Offline-First</small>
+              </div>
+            </a>
+            <a class="btn-dock-ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">
+              Get Free Gemini Key ↗
+            </a>
+            <span class="dock-footnote">Native Kotlin + Jetpack Compose · Zero ads · Zero tracking</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Developer Signature Footer (Matched to Marcoslop) -->
+    <footer class="site-footer">
+      <div class="section-container footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo" aria-hidden="true">
+            <svg viewBox="0 0 108 108" width="24" height="24">
+              <path d="M36 30 H74 Q77 30 77 33 V37 Q77 40 74 40 H47 V50 H66 Q69 50 69 53 V57 Q69 60 66 60 H47 V76 Q47 79 44 79 H39 Q36 79 36 76 Z" fill="var(--accent)" />
+            </svg>
+          </div>
+          <div>
+            <strong>fairshare</strong>
+            <span>AMOLED Offline-First Expense Splitting &amp; AI Ledger</span>
+          </div>
+        </div>
+
+        <div class="footer-actions">
+          <a class="footer-link-btn" href="https://ralph-aintdead.github.io/marcoslop-web/" target="_blank" rel="noopener">
+            More Apps by Ralph: Marcoslop ↗
+          </a>
+          <a class="footer-link-btn" href="https://github.com/Ralph-aintdead/fairshare-web" target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+          <button id="footerSupportBtn" type="button" class="footer-link-btn">
+            Tip Creator on Maya (@ralphh20)
+          </button>
+          <a class="footer-link-btn accent-link" href="./fairshare.apk" download>
+            Download APK
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Maya QR Ph Support Modal (Exact Marcoslop Signature) -->
+    <div id="mayaModal" class="modal-overlay" hidden role="presentation">
+      <div class="maya-modal-card" role="dialog" aria-modal="true" aria-label="Support FairShare">
+        <div class="maya-modal-header">
+          <div class="maya-title-group">
+            <span class="maya-icon" aria-hidden="true">☕</span>
+            <div>
+              <h3>Support FairShare</h3>
+              <span>Built independently · Maya / QR Ph</span>
+            </div>
+          </div>
+          <button id="closeMayaModal" type="button" class="modal-close-btn" aria-label="Close">✕</button>
+        </div>
+
+        <p class="maya-modal-copy">
+          FairShare is free, ad-free, and 100% offline-first. If it helps keep your group bills stress-free, a small coffee tip supports independent Android development.
+        </p>
+
+        <div class="maya-qr-box">
+          <img src="./assets/maya-qr.jpg" alt="Maya QR Ph code for @ralphh20" class="maya-qr-image" />
+        </div>
+
+        <div class="maya-handle-bar">
+          <div>
+            <small>MAYA HANDLE</small>
+            <strong>@ralphh20</strong>
+          </div>
+          <button id="copyHandleBtn" type="button" class="btn-copy-handle">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
